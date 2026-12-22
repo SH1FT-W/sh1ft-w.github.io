@@ -115,14 +115,14 @@ window.SH1FTW_PROJECTS = [
   },
   {
     id: "agentbar", name: "AgentBar", platform: "macOS", repo: "SH1FT-W/agentbar", group: "menubar",
-    version: "26.12.5", released: "2026-12-20",
+    version: "26.12.6", released: "2026-12-22",
     site: "https://sh1ft-w.github.io/agentbar/", icon: "icons/web/agentbar.webp", iconStyle: "mac", color: "#2997ff",
     tagline: "Your Claude Code agents in the macOS menu bar, with a tiny animated office.",
     tagline_de: "Deine Claude-Code-Agenten in der macOS-Menüleiste, mit einem kleinen animierten Büro.",
   },
   {
     id: "sharemount", name: "ShareMount", platform: "macOS", repo: "SH1FT-W/sharemount", group: "menubar",
-    version: "26.12.4", released: "2026-12-20",
+    version: "26.12.5", released: "2026-12-22",
     site: "https://sh1ft-w.github.io/sharemount/", icon: "icons/web/sharemount.webp", iconStyle: "mac", color: "#5b8def",
     tagline: "Network shares that reconnect by themselves, right from the menu bar.",
     tagline_de: "Netzwerkfreigaben, die sich von selbst wieder verbinden, direkt aus der Menüleiste.",
