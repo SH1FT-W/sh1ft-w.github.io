@@ -70,7 +70,7 @@
   .f .site::after { content: ""; position: absolute; inset: 0; }
   .f .gh { position: relative; z-index: 1; color: var(--ink-2); text-decoration: none; }
   .f .gh:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-  .f .ver { color: var(--ink-3); }
+  .f .ver { color: var(--ink-2); }
   .f .shot { position: relative; align-self: end; margin: 0 0 0 clamp(24px, 3vw, 40px); height: 100%; min-height: 220px; }
   .f.wide .shot { margin: clamp(24px, 3vw, 40px) 0 0 0; }
   .f .shot img { position: absolute; left: 0; top: 0; width: 128%; height: auto; max-width: none;
@@ -132,6 +132,7 @@
     .f .shot { min-height: 200px; }
     .values { grid-template-columns: 1fr; }
   }
+  @media (max-width: 359px) { .navwrap { padding: 0 6px; } .nav { gap: 4px; padding: 0 6px 0 10px; } }
   @media (prefers-reduced-motion: reduce) { .f:has(.site:hover) .shot img { transform: none; } }
 </style>
 </head>
@@ -188,10 +189,10 @@
   const from = new URLSearchParams(location.search).get("from");
   const origin = projects.find((p) => p.id === from && !p.soon);
   const T = {
-    en: { back: (n) => "Back to " + n, visit: "Visit website", gh: (n) => n + " on GitHub", latest: "Latest release", published: "published",
+    en: { back: (n) => "Back to " + n, visit: "Visit website", theme: "Light or dark", language: "Language", gh: (n) => n + " on GitHub", latest: "Latest release", published: "published",
           ha: "Home Assistant", haSub: (n) => n + " projects, all in the Marketplace or one click away", mac: "Mac",
           version: "Version" },
-    de: { back: (n) => "Zurück zu " + n, visit: "Zur Website", gh: (n) => n + " auf GitHub", latest: "Neueste Version", published: "veröffentlicht am",
+    de: { back: (n) => "Zurück zu " + n, visit: "Zur Website", theme: "Hell oder dunkel", language: "Sprache", gh: (n) => n + " auf GitHub", latest: "Neueste Version", published: "veröffentlicht am",
           ha: "Home Assistant", haSub: (n) => n + " Projekte, alle im Marketplace oder einen Klick entfernt", mac: "Mac",
           version: "Version" },
   };
@@ -215,7 +216,7 @@
     const f = p.feature;
     return `<article class="f${f.wide ? " wide" : ""}" id="${esc(p.id)}" style="--c:${esc(p.color)}">
       <div class="txt">${icon(p)}<h3>${esc(p.name)}</h3><p class="tag">${tagline(p)}</p>
-        <div class="foot"><a class="site" href="${esc(p.site)}">${t.visit}</a><a class="gh" href="https://github.com/${esc(p.repo)}" aria-label="${esc(t.gh(p.name))}">GitHub</a>` +
+        <div class="foot"><a class="site" href="${esc(p.site)}" aria-label="${esc(t.visit + ": " + p.name)}">${t.visit}</a><a class="gh" href="https://github.com/${esc(p.repo)}" aria-label="${esc(t.gh(p.name))}">GitHub</a>` +
         `<span class="ver num" data-ver="${esc(p.id)}" data-kind="feat" title="${esc(verText(p.id))}">${verFeat(p.id)}</span></div></div>
       <div class="shot" aria-hidden="true"><img class="lt" src="${esc(f.light)}" alt="" loading="lazy"><img class="dk" src="${esc(f.dark)}" alt="" loading="lazy"></div></article>`;
   };
@@ -241,6 +242,8 @@
   }
   function render(l) {
     lang = l; t = T[l];
+    document.getElementById("theme").setAttribute("aria-label", t.theme);
+    document.querySelector(".lang").setAttribute("aria-label", t.language);
     const live = projects.filter((p) => !p.soon);
     const ha = live.filter((p) => p.platform === "Home Assistant"), mac = live.filter((p) => p.platform === "macOS");
     if (origin) document.getElementById("back").innerHTML =
