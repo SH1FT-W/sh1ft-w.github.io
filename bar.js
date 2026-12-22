@@ -117,9 +117,11 @@
 
     // Visible part of the bar, for pages with a fixed header.
     const html = document.documentElement;
+    let last = "";
     const update = () => {
-      const h = host.offsetHeight;
-      html.style.setProperty("--sh1ftw-offset", Math.max(0, h - window.scrollY) + "px");
+      const offset = Math.max(0, host.offsetHeight - window.scrollY) + "px";
+      // Writing the variable makes the whole page recompute its styles, so only do it when it changed.
+      if (offset !== last) html.style.setProperty("--sh1ftw-offset", last = offset);
     };
     update();
     edge();
