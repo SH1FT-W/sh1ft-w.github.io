@@ -23,12 +23,12 @@ The same repository also serves what every project site loads from here: the pro
 | `theme/v1/` | The previous design. Stays as it is for pages that still load it. |
 | `shots/` | Screenshots of the featured projects on the start page (1600 px wide WebP, light and dark) |
 | `readme/footer.png` | The footer of every README: all released projects on one lane |
-| `icons/` | Project icons and the SH1FT-W logo |
+| `icons/` | Project icons and the SH1FT-W logo; `icons/web/` holds the small WebP versions the start page and the project bar load |
 
 <a id="add-a-project"></a>
 ## Add a project
 
-1. **Put its icon** into `icons/`.
+1. **Put its icon** into `icons/` and a 192 px WebP into `icons/web/`: `cwebp -resize 192 192 -q 88 -alpha_q 100 -m 6 icons/<id>.png -o icons/web/<id>.webp`. An SVG is used as it is.
 2. **Add an entry** to `projects.js`. `platform` decides the section, `group` the catalogue block inside it (names and order in `SH1FTW_GROUPS`); `feature` with two screenshots in `shots/` puts it on top instead. `iconStyle`: leave it out for a full-bleed square, `"mac"` for a macOS icon with its built-in margin, `"glyph"` for a transparent mark on a neutral tile.
 3. **Include `bar.js`** on its site.
 4. **Render the README footer again**: `node theme/v2/readme-images/render.mjs --footer`.
