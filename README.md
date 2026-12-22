@@ -63,7 +63,15 @@ Put both in `<head>` **before** the page's own `<style>`. The script loads synch
 | Buttons | `.btn`, `.btn.ghost`, `.btn.dark`, `.btn.small` |
 | Bilingual | `<span class="en">` and `<span class="de">`, the page language hides the other one |
 
-`theme.js` is the same as in v1: language from `localStorage["sh1ftw-lang"]` or the browser, colour scheme from `?theme=dark|light`, `localStorage["sh1ftw-theme"]` or the system, events `sh1ftw-lang` and `sh1ftw-theme`, API `window.SH1FTW`. `.reveal` no longer animates.
+`theme.js` sets the language from `localStorage["sh1ftw-lang"]` or the browser, colour scheme from `?theme=dark|light`, `localStorage["sh1ftw-theme"]` or the system, events `sh1ftw-lang` and `sh1ftw-theme`, API `window.SH1FTW`. `.reveal` no longer animates.
+
+What the shared files take care of on every page, so a page does not have to:
+
+- **Faint text** (`--ink-3`) is derived from the page's `--ink` on `<body>` and reaches a contrast of 4.5:1. A value on `:root` is ignored; set it on `body` to override it.
+- **Links in running text** are underlined. A link with a class (button, card) stays as it is.
+- **The navigation** is measured and steps down (`data-fit="1"` to `"4"` on `.nav`) when names, links and buttons do not fit, for example on a tablet or in German.
+- **`<main>`** is put around everything between `.navwrap` and `<footer>`, unless the page has one. The project bar starts with a "Skip to content" link that goes there.
+- **`<html lang>`** stays as written on a page without the DE/EN switch.
 
 ## README pictures
 

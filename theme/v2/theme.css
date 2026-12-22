@@ -80,6 +80,10 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-t
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--font); font-stretch: 100%;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; }
 img { display: block; max-width: 100%; height: auto; }
+code { overflow-wrap: anywhere; } /* long entity ids break instead of widening a small phone */
+/* Faint text: every page sets --ink-3 a little too faint to read well (about 3.5:1). Derived here from the
+ * page's own --ink instead, on <body>, so it reaches 4.5:1 on every surface and still keeps the page's tone. */
+@supports (color: color-mix(in srgb, red, blue)) { body { --ink-3: color-mix(in srgb, var(--ink) 66%, transparent); } }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
 /* Type: one family. Headlines are wide and heavy like the wordmark; only h1 leans. */
@@ -91,6 +95,11 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 700; font-stretch: 106%; l
 
 /* Bilingual: static text exists twice, the page language hides the other one */
 html[lang="de"] .en, html[lang="en"] .de { display: none !important; }
+
+/* Links inside running text are underlined, not only coloured (buttons and cards carry a class and stay as they are) */
+:is(p, dd, td, .lead, .cap, .muted, .fine, .note, .legal, .name, .steps li, details li) a:not([class]), main li > a:not([class]) { text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: 3px; }
+/* Footer links: a little more to tap */
+footer nav a { padding: 3px 0; }
 
 /* Navigation: one floating bar */
 .navwrap { position: sticky; top: var(--nav-top); z-index: 10; padding: 0 var(--gutter); pointer-events: none; }
@@ -153,6 +162,23 @@ html[lang="de"] .en, html[lang="en"] .de { display: none !important; }
   .nav-links { display: none; }
   .nav > .btn { margin-left: auto; }
 }
+/* The bar never runs out of its frame: names, link counts and languages differ per page, so theme.js measures it and
+ * sets data-fit, one step further until everything fits. 1 closer links, 2 no links, 3 smaller controls, 4 no button
+ * (the same button is in the hero right below). */
+.nav[data-fit="1"] { gap: 10px; }
+.nav[data-fit="1"] .nav-links { gap: 0; }
+.nav[data-fit="1"] .nav-links a { padding: 8px 7px; }
+.nav:is([data-fit="2"], [data-fit="3"], [data-fit="4"]) .nav-links { display: none; }
+.nav:is([data-fit="2"], [data-fit="3"], [data-fit="4"]) > .iconbtn { margin-left: auto; }
+.nav:is([data-fit="2"], [data-fit="3"], [data-fit="4"]) > .btn { margin-left: 0; }
+.nav:is([data-fit="3"], [data-fit="4"]) { gap: 5px; padding: 0 7px 0 10px; }
+.nav:is([data-fit="3"], [data-fit="4"]) .brand { gap: 7px; font-size: 15px; }
+.nav:is([data-fit="3"], [data-fit="4"]) > .btn { padding: 0 10px; font-size: 13px; }
+.nav:is([data-fit="3"], [data-fit="4"]) .lang { margin-left: 0; }
+.nav:is([data-fit="3"], [data-fit="4"]) .lang button { padding: 5px 6px; }
+.nav:is([data-fit="3"], [data-fit="4"]) > .iconbtn { width: 32px; }
+.nav[data-fit="4"] .brand { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.nav[data-fit="4"] > .btn { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }

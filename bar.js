@@ -41,6 +41,9 @@
         mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
       a { color: inherit; text-decoration: none; flex: none; outline: none; -webkit-tap-highlight-color: transparent; }
       a:focus-visible { box-shadow: 0 0 0 2px #161617, 0 0 0 4px #2997ff; }
+      .skip { position: absolute; top: 5px; left: 12px; z-index: 1; padding: 9px 14px; border-radius: 8px; background: #f5f5f7; color: #161617;
+        font: 600 13px/12px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto, system-ui, sans-serif; }
+      .skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; padding: 0; overflow: hidden; white-space: nowrap; }
       .home { font-weight: 600; letter-spacing: .01em; color: rgba(245,245,247,.82); padding: 6px 6px; margin-left: -6px;
         border-radius: 7px; transition: color .2s; }
       .home:hover { color: #fff; }
@@ -65,7 +68,7 @@
       .p.on { padding-right: 12px; cursor: default; margin: 0 2px;
         background: color-mix(in srgb, var(--c) 20%, #232325);
         box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 38%, transparent); }
-      .p.on b { font-weight: 600; color: color-mix(in srgb, var(--c) 70%, #fff); white-space: nowrap; }
+      .p.on b { font-weight: 600; color: color-mix(in srgb, var(--c) 45%, #fff); white-space: nowrap; }
       .tip { position: absolute; top: 44px; left: 0; pointer-events: none; white-space: nowrap;
         padding: 6px 10px; border-radius: 8px; background: rgba(36,36,38,.96); color: #f5f5f7;
         box-shadow: 0 0 0 .5px rgba(255,255,255,.12), 0 8px 24px rgba(0,0,0,.28);
@@ -84,10 +87,25 @@
       }
       @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
+    <a class="skip" href="#top"></a>
     <nav aria-label="SH1FT-W projects"><a class="home" href="${esc(base + (current ? "?from=" + encodeURIComponent(current) : ""))}" title="${de() ? "Alle SH1FT-W-Projekte" : "All SH1FT-W projects"}"><img src="${esc(base + "icons/web/sh1ft-w-logo.webp")}" alt="SH1FT-W" width="48" height="20"></a><span class="sep" aria-hidden="true"></span>${items}</nav><div class="tip" role="presentation"></div>`;
 
     const nav = root.querySelector("nav");
     const tip = root.querySelector(".tip");
+
+    // First stop of the Tab key: past the whole project list and the page navigation, straight to the content.
+    const skip = root.querySelector(".skip");
+    const skipText = () => { skip.textContent = de() ? "Zum Inhalt springen" : "Skip to content"; };
+    skipText();
+    document.addEventListener("sh1ftw-lang", skipText);
+    skip.addEventListener("click", (e) => {
+      const target = document.querySelector("main, [role=main]") || document.getElementById("top");
+      if (!target) return;
+      e.preventDefault();
+      if (!target.hasAttribute("tabindex")) { target.tabIndex = -1; target.style.outline = "none"; }
+      target.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    });
 
     // Name label under an icon on hover or keyboard focus (touch users get the start page instead).
     let hideTimer;
