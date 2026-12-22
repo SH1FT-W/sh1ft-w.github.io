@@ -84,7 +84,7 @@
       }
       @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
-    <nav aria-label="SH1FT-W projects"><a class="home" href="${esc(base + (current ? "?from=" + encodeURIComponent(current) : ""))}" title="${de() ? "Alle SH1FT-W-Projekte" : "All SH1FT-W projects"}"><img src="${esc(base + "icons/sh1ft-w-logo.png")}" alt="SH1FT-W" width="48" height="20"></a><span class="sep" aria-hidden="true"></span>${items}</nav><div class="tip" role="presentation"></div>`;
+    <nav aria-label="SH1FT-W projects"><a class="home" href="${esc(base + (current ? "?from=" + encodeURIComponent(current) : ""))}" title="${de() ? "Alle SH1FT-W-Projekte" : "All SH1FT-W projects"}"><img src="${esc(base + "icons/web/sh1ft-w-logo.webp")}" alt="SH1FT-W" width="48" height="20"></a><span class="sep" aria-hidden="true"></span>${items}</nav><div class="tip" role="presentation"></div>`;
 
     const nav = root.querySelector("nav");
     const tip = root.querySelector(".tip");
