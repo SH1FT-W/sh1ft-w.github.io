@@ -20,7 +20,6 @@ The same repository also serves what every project site loads from here: the pro
 | `index.html` | The start page |
 | `bar.js` | The project bar on every project site |
 | `theme/v2/` | Shared stylesheet, script and fonts for the start page and the project pages; `readme-images/` renders the README title banners and the README footer |
-| `theme/v1/` | The previous design. Stays as it is for pages that still load it. |
 | `shots/` | Screenshots of the featured projects on the start page (1600 px wide WebP, light and dark) |
 | `readme/footer.png` | The footer of every README: all released projects on one lane |
 | `icons/` | Project icons and the SH1FT-W logo; `icons/web/` holds the small WebP versions the start page and the project bar load |
